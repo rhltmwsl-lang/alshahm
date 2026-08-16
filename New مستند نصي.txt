@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        سند
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            background: #f0f2f4;
+
+            font-family:
+                Tahoma,
+                Arial,
+                sans-serif;
+
+            color: #111;
+
+        }
+
+
+        .toolbar {
+
+            background: #062B3E;
+
+            padding: 15px;
+
+            text-align: center;
+
+        }
+
+
+        .toolbar button {
+
+            border: 0;
+
+            padding:
+                10px 22px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-family:
+                inherit;
+
+            margin: 0 4px;
+
+        }
+
+
+        .print-btn {
+
+            background: #198754;
+
+            color: white;
+
+        }
+
+
+        .back-btn {
+
+            background: white;
+
+            color: #062B3E;
+
+        }
+
+
+        .paper {
+
+            width: 210mm;
+
+            min-height: 148mm;
+
+            background: white;
+
+            margin: 25px auto;
+
+            padding: 15mm;
+
+            box-shadow:
+                0 3px 15px
+                rgba(0,0,0,.15);
+
+        }
+
+
+        .company {
+
+            text-align: center;
+
+            border-bottom:
+                2px solid #062B3E;
+
+            padding-bottom: 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .company h1 {
+
+            margin: 0;
+
+            color: #062B3E;
+
+            font-size: 25px;
+
+        }
+
+
+        .company p {
+
+            margin:
+                7px 0 0;
+
+            color: #555;
+
+        }
+
+
+        .voucher-title {
+
+            text-align: center;
+
+            margin: 20px 0;
+
+        }
+
+
+        .voucher-title h2 {
+
+            display: inline-block;
+
+            margin: 0;
+
+            padding:
+                10px 30px;
+
+            border:
+                2px solid #062B3E;
+
+            border-radius: 8px;
+
+            color: #062B3E;
+
+        }
+
+
+        .top-info {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .info-box {
+
+            border:
+                1px solid #ccc;
+
+            padding: 12px;
+
+            border-radius: 6px;
+
+        }
+
+
+        .label {
+
+            color: #666;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .value {
+
+            font-weight: bold;
+
+            font-size: 16px;
+
+        }
+
+
+        .amount-box {
+
+            border:
+                2px solid #062B3E;
+
+            border-radius: 8px;
+
+            padding: 18px;
+
+            margin:
+                20px 0;
+
+            text-align: center;
+
+        }
+
+
+        .amount-label {
+
+            color: #555;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .amount {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #062B3E;
+
+        }
+
+
+        .main-table {
+
+            width: 100%;
+
+            border-collapse:
+                collapse;
+
+            margin-top: 15px;
+
+        }
+
+
+        .main-table td {
+
+            border:
+                1px solid #ccc;
+
+            padding: 12px;
+
+        }
+
+
+        .main-table td:first-child {
+
+            width: 25%;
+
+            background: #f5f5f5;
+
+            font-weight: bold;
+
+        }
+
+
+        .signatures {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 50px;
+
+            margin-top: 55px;
+
+            text-align: center;
+
+        }
+
+
+        .signature {
+
+            padding-top: 10px;
+
+            border-top:
+                1px solid #555;
+
+        }
+
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 35px;
+
+            padding-top: 12px;
+
+            border-top:
+                1px solid #ddd;
+
+            font-size: 12px;
+
+            color: #777;
+
+        }
+
+
+        .loading {
+
+            text-align: center;
+
+            padding: 80px;
+
+            font-size: 20px;
+
+        }
+
+
+        @media print {
+
+            body {
+
+                background: white;
+
+            }
+
+
+            .toolbar {
+
+                display: none;
+
+            }
+
+
+            .paper {
+
+                margin: 0;
+
+                box-shadow: none;
+
+                width: 100%;
+
+                min-height: auto;
+
+            }
+
+        }
+
+
+        @media(max-width:700px) {
+
+            .paper {
+
+                width: 100%;
+
+                margin: 0;
+
+                padding: 20px;
+
+            }
+
+
+            .top-info {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .signatures {
+
+                grid-template-columns:
+                    1fr;
+
+                gap: 45px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="toolbar">
+
+    <button
+        class="print-btn"
+        onclick="window.print()">
+
+        🖨️ طباعة السند
+
+    </button>
+
+
+    <button
+        class="back-btn"
+        onclick="history.back()">
+
+        رجوع
+
+    </button>
+
+</div>
+
+
+<div
+    id="paper"
+    class="paper">
+
+    <div class="loading">
+
+        جاري تحميل السند...
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+// =====================================================
+// قراءة الرابط
+// =====================================================
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const type =
+    params.get("type");
+
+
+const id =
+    params.get("id");
+
+
+// =====================================================
+// تنسيق المبلغ
+// =====================================================
+
+function money(
+    value
+) {
+
+    return Number(
+        value || 0
+    ).toLocaleString(
+        "ar-IQ"
+    ) + " د.ع";
+
+}
+
+
+// =====================================================
+// تحويل الرقم إلى كتابة
+// =====================================================
+
+function amountInWords(
+    amount
+) {
+
+    amount =
+        Math.round(
+            Number(amount || 0)
+        );
+
+
+    if (amount === 0) {
+
+        return "صفر دينار عراقي فقط";
+
+    }
+
+
+    const units = [
+
+        "",
+
+        "واحد",
+
+        "اثنان",
+
+        "ثلاثة",
+
+        "أربعة",
+
+        "خمسة",
+
+        "ستة",
+
+        "سبعة",
+
+        "ثمانية",
+
+        "تسعة",
+
+        "عشرة"
+
+    ];
+
+
+    if (
+        amount <= 10
+    ) {
+
+        return (
+            units[amount] +
+            " دينار عراقي فقط"
+        );
+
+    }
+
+
+    return (
+        amount.toLocaleString(
+            "ar-IQ"
+        ) +
+        " دينار عراقي فقط"
+    );
+
+}
+
+
+// =====================================================
+// تحميل السند
+// =====================================================
+
+async function loadVoucher() {
+
+    if (
+        !type ||
+        !id
+    ) {
+
+        document.getElementById(
+            "paper"
+        ).innerHTML = `
+
+            <div class="loading">
+
+                بيانات السند غير صحيحة
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/admin/voucher/${type}/${id}`
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !data.success
+        ) {
+
+            document.getElementById(
+                "paper"
+            ).innerHTML = `
+
+                <div class="loading">
+
+                    ${data.message}
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        renderVoucher(
+            data.voucher,
+            data.type
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        document.getElementById(
+            "paper"
+        ).innerHTML = `
+
+            <div class="loading">
+
+                حدث خطأ أثناء تحميل السند
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+// =====================================================
+// عرض السند
+// =====================================================
+
+function renderVoucher(
+    voucher,
+    type
+) {
+
+    const isReceipt =
+        type === "receipt";
+
+
+    const title =
+        isReceipt
+            ? "سند قبض"
+            : "سند صرف";
+
+
+    const personLabel =
+        isReceipt
+            ? "استلمنا من"
+            : "صرفنا إلى";
+
+
+    const person =
+        isReceipt
+            ? voucher.received_from
+            : voucher.paid_to;
+
+
+    document.title =
+        `${title} ${voucher.number}`;
+
+
+    document.getElementById(
+        "paper"
+    ).innerHTML = `
+
+        <div class="company">
+
+            <h1>
+                شركة الشهم لتجارة السيارات
+            </h1>
+
+            <p>
+                نظام الخزينة والحسابات
+            </p>
+
+        </div>
+
+
+        <div class="voucher-title">
+
+            <h2>
+                ${title}
+            </h2>
+
+        </div>
+
+
+        <div class="top-info">
+
+
+            <div class="info-box">
+
+                <div class="label">
+                    رقم السند
+                </div>
+
+                <div class="value">
+                    ${voucher.number}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="label">
+                    التاريخ
+                </div>
+
+                <div class="value">
+                    ${voucher.date}
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <table class="main-table">
+
+            <tr>
+
+                <td>
+                    ${personLabel}
+                </td>
+
+                <td>
+                    ${person}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    البيان
+                </td>
+
+                <td>
+                    ${voucher.reason}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    الملاحظات
+                </td>
+
+                <td>
+                    ${voucher.notes || "-"}
+                </td>
+
+            </tr>
+
+        </table>
+
+
+        <div class="amount-box">
+
+            <div class="amount-label">
+                مبلغ السند
+            </div>
+
+            <div class="amount">
+                ${money(voucher.amount)}
+            </div>
+
+            <div style="margin-top:8px">
+
+                ${amountInWords(
+                    voucher.amount
+                )}
+
+            </div>
+
+        </div>
+
+
+        <table class="main-table">
+
+            <tr>
+
+                <td>
+                    أنشئ بواسطة
+                </td>
+
+                <td>
+                    ${voucher.created_by_name || "-"}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    تمت الموافقة بواسطة
+                </td>
+
+                <td>
+                    ${voucher.approved_by_name || "-"}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    تاريخ الموافقة
+                </td>
+
+                <td>
+                    ${voucher.approved_at || "-"}
+                </td>
+
+            </tr>
+
+        </table>
+
+
+        <div class="signatures">
+
+            <div>
+
+                <div class="signature">
+                    توقيع ${isReceipt ? "المستلم" : "المستفيد"}
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="signature">
+                    توقيع المحاسب / الأدمن
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+
+            شركة الشهم لتجارة السيارات
+            -
+            سند رسمي معتمد
+
+        </div>
+
+    `;
+
+}
+
+
+loadVoucher();
+
+</script>
+
+
+</body>
+
+</html>

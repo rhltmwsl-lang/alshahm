@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        التقارير المحاسبية - شركة الشهم
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            background: #f4f6f8;
+
+            color: #17212b;
+
+            font-family:
+                Tahoma,
+                Arial,
+                sans-serif;
+
+        }
+
+
+        header {
+
+            background: #062B3E;
+
+            color: white;
+
+            padding: 18px 30px;
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+        }
+
+
+        header h1 {
+
+            margin: 0;
+
+            font-size: 21px;
+
+        }
+
+
+        .header-buttons {
+
+            display: flex;
+
+            gap: 8px;
+
+        }
+
+
+        button {
+
+            border: 0;
+
+            border-radius: 7px;
+
+            padding:
+                10px 15px;
+
+            cursor: pointer;
+
+            font-family:
+                inherit;
+
+        }
+
+
+        .back {
+
+            background: white;
+
+            color: #062B3E;
+
+        }
+
+
+        .print {
+
+            background: #198754;
+
+            color: white;
+
+        }
+
+
+        .container {
+
+            max-width: 1300px;
+
+            margin: 25px auto;
+
+            padding:
+                0 20px;
+
+        }
+
+
+        .filter {
+
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0,0,0,.07);
+
+        }
+
+
+        .filter-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr 150px;
+
+            gap: 15px;
+
+            align-items: end;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 11px;
+
+            border:
+                1px solid #ddd;
+
+            border-radius: 7px;
+
+            font-family:
+                inherit;
+
+        }
+
+
+        .search {
+
+            background: #062B3E;
+
+            color: white;
+
+            width: 100%;
+
+        }
+
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 18px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .card {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0,0,0,.07);
+
+        }
+
+
+        .card h3 {
+
+            margin:
+                0 0 10px;
+
+            color: #666;
+
+            font-size: 15px;
+
+        }
+
+
+        .amount {
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+        }
+
+
+        .income {
+
+            color: #198754;
+
+        }
+
+
+        .expense {
+
+            color: #c62828;
+
+        }
+
+
+        .balance {
+
+            color: #062B3E;
+
+        }
+
+
+        .report {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0,0,0,.07);
+
+        }
+
+
+        .report-title {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .report-title h2 {
+
+            margin: 0;
+
+            color: #062B3E;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse:
+                collapse;
+
+        }
+
+
+        th,
+        td {
+
+            padding: 11px;
+
+            border-bottom:
+                1px solid #eee;
+
+            text-align: right;
+
+        }
+
+
+        th {
+
+            background: #f7f7f7;
+
+        }
+
+
+        .receipt {
+
+            color: #198754;
+
+            font-weight: bold;
+
+        }
+
+
+        .payment {
+
+            color: #c62828;
+
+            font-weight: bold;
+
+        }
+
+
+        .empty {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #777;
+
+        }
+
+
+        @media(max-width:800px) {
+
+            .cards {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .filter-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .report {
+
+                overflow-x: auto;
+
+            }
+
+
+            table {
+
+                min-width: 900px;
+
+            }
+
+        }
+
+
+        @media print {
+
+            header,
+            .filter,
+            .print,
+            .back {
+
+                display: none !important;
+
+            }
+
+
+            body {
+
+                background: white;
+
+            }
+
+
+            .container {
+
+                max-width: 100%;
+
+                margin: 0;
+
+            }
+
+
+            .card,
+            .report {
+
+                box-shadow: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>
+        التقارير المحاسبية
+        -
+        شركة الشهم لتجارة السيارات
+    </h1>
+
+
+    <div class="header-buttons">
+
+        <button
+            class="back"
+            onclick="goBack()">
+
+            العودة
+
+        </button>
+
+
+        <button
+            class="print"
+            onclick="window.print()">
+
+            🖨️ طباعة التقرير
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- الفلترة -->
+
+    <div class="filter">
+
+        <div class="filter-grid">
+
+
+            <div>
+
+                <label>
+                    من تاريخ
+                </label>
+
+                <input
+                    type="date"
+                    id="from">
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    إلى تاريخ
+                </label>
+
+                <input
+                    type="date"
+                    id="to">
+
+            </div>
+
+
+            <button
+                class="search"
+                onclick="loadReport()">
+
+                عرض التقرير
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- الملخص -->
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>
+                إجمالي الإيرادات
+            </h3>
+
+            <div
+                id="income"
+                class="amount income">
+
+                0 د.ع
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                إجمالي المصروفات
+            </h3>
+
+            <div
+                id="expenses"
+                class="amount expense">
+
+                0 د.ع
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                صافي حركة الخزينة
+            </h3>
+
+            <div
+                id="balance"
+                class="amount balance">
+
+                0 د.ع
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- كشف الخزينة -->
+
+    <div class="report">
+
+
+        <div class="report-title">
+
+            <h2>
+                كشف حركة الخزينة
+            </h2>
+
+            <span
+                id="period">
+            </span>
+
+        </div>
+
+
+        <table>
+
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        التاريخ
+                    </th>
+
+                    <th>
+                        رقم السند
+                    </th>
+
+                    <th>
+                        النوع
+                    </th>
+
+                    <th>
+                        البيان
+                    </th>
+
+                    <th>
+                        المقبوض
+                    </th>
+
+                    <th>
+                        المصروف
+                    </th>
+
+                    <th>
+                        الرصيد
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody
+                id="reportTable">
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty">
+
+                        جاري تحميل التقرير...
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+// =====================================================
+// تنسيق العملة
+// =====================================================
+
+function money(
+    value
+) {
+
+    return Number(
+        value || 0
+    ).toLocaleString(
+        "ar-IQ"
+    ) + " د.ع";
+
+}
+
+
+// =====================================================
+// اليوم
+// =====================================================
+
+function today() {
+
+    const d =
+        new Date();
+
+    return d
+        .toISOString()
+        .split("T")[0];
+
+}
+
+
+// =====================================================
+// بداية الشهر
+// =====================================================
+
+function firstDayOfMonth() {
+
+    const d =
+        new Date();
+
+    d.setDate(1);
+
+    return d
+        .toISOString()
+        .split("T")[0];
+
+}
+
+
+// =====================================================
+// تحميل التقرير
+// =====================================================
+
+async function loadReport() {
+
+    const from =
+        document.getElementById(
+            "from"
+        ).value;
+
+
+    const to =
+        document.getElementById(
+            "to"
+        ).value;
+
+
+    let url =
+        "/api/admin/reports";
+
+
+    const params =
+        new URLSearchParams();
+
+
+    if (from) {
+
+        params.append(
+            "from",
+            from
+        );
+
+    }
+
+
+    if (to) {
+
+        params.append(
+            "to",
+            to
+        );
+
+    }
+
+
+    if (
+        params.toString()
+    ) {
+
+        url +=
+            "?" +
+            params.toString();
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(url);
+
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            window.location.href =
+                "/index.html";
+
+            return;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !data.success
+        ) {
+
+            alert(
+                data.message
+            );
+
+            return;
+
+        }
+
+
+        document.getElementById(
+            "income"
+        ).textContent =
+            money(
+                data.totalIncome
+            );
+
+
+        document.getElementById(
+            "expenses"
+        ).textContent =
+            money(
+                data.totalExpenses
+            );
+
+
+        document.getElementById(
+            "balance"
+        ).textContent =
+            money(
+                data.balance
+            );
+
+
+        document.getElementById(
+            "period"
+        ).textContent =
+            `${from || "البداية"} ← ${to || "اليوم"}`;
+
+
+        const table =
+            document.getElementById(
+                "reportTable"
+            );
+
+
+        const transactions =
+            data.transactions || [];
+
+
+        if (
+            transactions.length === 0
+        ) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty">
+
+                        لا توجد حركات مالية ضمن الفترة المحددة
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        table.innerHTML = "";
+
+
+        transactions.forEach(
+            item => {
+
+                const tr =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                const isReceipt =
+                    item.type ===
+                    "receipt";
+
+
+                tr.innerHTML = `
+
+                    <td>
+                        ${item.date}
+                    </td>
+
+                    <td>
+                        <strong>
+                            ${item.number}
+                        </strong>
+                    </td>
+
+                    <td
+                        class="${
+                            isReceipt
+                                ? "receipt"
+                                : "payment"
+                        }">
+
+                        ${
+                            isReceipt
+                                ? "سند قبض"
+                                : "سند صرف"
+                        }
+
+                    </td>
+
+                    <td>
+                        ${item.reason}
+                    </td>
+
+                    <td
+                        class="receipt">
+
+                        ${
+                            isReceipt
+                                ? money(item.amount)
+                                : "-"
+                        }
+
+                    </td>
+
+                    <td
+                        class="payment">
+
+                        ${
+                            !isReceipt
+                                ? money(item.amount)
+                                : "-"
+                        }
+
+                    </td>
+
+                    <td>
+
+                        ${money(
+                            item.balance
+                        )}
+
+                    </td>
+
+                `;
+
+
+                table.appendChild(
+                    tr
+                );
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+        alert(
+            "حدث خطأ أثناء تحميل التقرير"
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// العودة
+// =====================================================
+
+function goBack() {
+
+    window.location.href =
+        "/admin.html";
+
+}
+
+
+// =====================================================
+// تشغيل الصفحة
+// =====================================================
+
+async function start() {
+
+    const response =
+        await fetch(
+            "/api/auth/me"
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if (
+        !data.success ||
+        data.user.role !== "admin"
+    ) {
+
+        window.location.href =
+            "/index.html";
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "from"
+    ).value =
+        firstDayOfMonth();
+
+
+    document.getElementById(
+        "to"
+    ).value =
+        today();
+
+
+    loadReport();
+
+}
+
+
+start();
+
+</script>
+
+
+</body>
+
+</html>

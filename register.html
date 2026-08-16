@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        إنشاء حساب | شركة الشهم
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="login-card">
+
+        <div class="logo">
+            ش
+        </div>
+
+        <h1>
+            إنشاء حساب
+        </h1>
+
+        <p class="subtitle">
+            نظام حسابات شركة الشهم
+        </p>
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <form id="registerForm">
+
+
+            <div class="input-group">
+
+                <label>
+                    الاسم الكامل
+                </label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="أدخل الاسم الكامل"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    البريد الإلكتروني
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@email.com"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    كلمة المرور
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="6 أحرف على الأقل"
+                    minlength="6"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    تأكيد كلمة المرور
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="أعد كتابة كلمة المرور"
+                    minlength="6"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="main-button"
+                id="registerButton"
+            >
+                إنشاء الحساب
+            </button>
+
+        </form>
+
+
+        <div class="register-link">
+
+            لديك حساب بالفعل؟
+
+            <a href="index.html">
+                تسجيل الدخول
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const form =
+    document.getElementById(
+        "registerForm"
+    );
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+const button =
+    document.getElementById(
+        "registerButton"
+    );
+
+
+form.addEventListener(
+    "submit",
+    async (event) => {
+
+        event.preventDefault();
+
+
+        const fullName =
+            document.getElementById(
+                "fullName"
+            ).value.trim();
+
+
+        const email =
+            document.getElementById(
+                "email"
+            ).value.trim();
+
+
+        const password =
+            document.getElementById(
+                "password"
+            ).value;
+
+
+        const confirmPassword =
+            document.getElementById(
+                "confirmPassword"
+            ).value;
+
+
+        message.className =
+            "message";
+
+        message.textContent =
+            "";
+
+
+        if (
+            password !==
+            confirmPassword
+        ) {
+
+            message.className =
+                "message error";
+
+            message.textContent =
+                "كلمتا المرور غير متطابقتين";
+
+            return;
+
+        }
+
+
+        button.disabled = true;
+
+        button.textContent =
+            "جاري إنشاء الحساب...";
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/auth/register",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                fullName,
+
+                                email,
+
+                                password
+
+                            })
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (data.success) {
+
+                message.className =
+                    "message success";
+
+                message.textContent =
+                    "تم إنشاء الحساب. بانتظار موافقة الأدمن.";
+
+
+                form.reset();
+
+
+                setTimeout(
+                    () => {
+
+                        window.location.href =
+                            "index.html";
+
+                    },
+                    1800
+                );
+
+            } else {
+
+                message.className =
+                    "message error";
+
+                message.textContent =
+                    data.message ||
+                    "تعذر إنشاء الحساب";
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            message.className =
+                "message error";
+
+            message.textContent =
+                "تعذر الاتصال بالسيرفر";
+
+        }
+
+
+        button.disabled = false;
+
+        button.textContent =
+            "إنشاء الحساب";
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        لوحة تحكم الأدمن - شركة الشهم
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            background: #f4f6f8;
+
+            color: #17212b;
+
+            font-family:
+                Tahoma,
+                Arial,
+                sans-serif;
+
+        }
+
+
+        header {
+
+            background: #062B3E;
+
+            color: white;
+
+            padding:
+                18px 30px;
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 2px 10px
+                rgba(0,0,0,.12);
+
+        }
+
+
+        header h1 {
+
+            margin: 0;
+
+            font-size: 21px;
+
+        }
+
+
+        header small {
+
+            opacity: .8;
+
+        }
+
+
+        .header-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+        }
+
+
+        button {
+
+            border: 0;
+
+            border-radius: 7px;
+
+            padding:
+                10px 15px;
+
+            cursor: pointer;
+
+            font-family:
+                inherit;
+
+            font-size: 14px;
+
+        }
+
+
+        .reports-btn {
+
+            background: white;
+
+            color: #062B3E;
+
+        }
+
+
+        .logout {
+
+            background: #c62828;
+
+            color: white;
+
+        }
+
+
+        .container {
+
+            max-width: 1300px;
+
+            margin: 25px auto;
+
+            padding:
+                0 20px;
+
+        }
+
+
+        .welcome {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .welcome h2 {
+
+            margin:
+                0 0 5px;
+
+            color: #062B3E;
+
+        }
+
+
+        /* ==================================================
+           بطاقات الخزينة
+           ================================================== */
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .card {
+
+            background: white;
+
+            border-radius: 13px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 3px 14px
+                rgba(0,0,0,.07);
+
+        }
+
+
+        .card h3 {
+
+            margin:
+                0 0 10px;
+
+            color: #666;
+
+            font-size: 15px;
+
+        }
+
+
+        .amount {
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+        }
+
+
+        .income {
+
+            color: #198754;
+
+        }
+
+
+        .expense {
+
+            color: #c62828;
+
+        }
+
+
+        .balance {
+
+            color: #062B3E;
+
+        }
+
+
+        /* ==================================================
+           الأقسام
+           ================================================== */
+
+        .section {
+
+            background: white;
+
+            border-radius: 13px;
+
+            padding: 22px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 3px 14px
+                rgba(0,0,0,.07);
+
+        }
+
+
+        .section-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .section-header h2 {
+
+            margin: 0;
+
+            color: #062B3E;
+
+            font-size: 19px;
+
+        }
+
+
+        .refresh-btn {
+
+            background: #062B3E;
+
+            color: white;
+
+        }
+
+
+        /* ==================================================
+           الجداول
+           ================================================== */
+
+        .table-wrapper {
+
+            width: 100%;
+
+            overflow-x: auto;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse:
+                collapse;
+
+        }
+
+
+        th,
+        td {
+
+            padding: 12px;
+
+            border-bottom:
+                1px solid #eee;
+
+            text-align: right;
+
+            white-space: nowrap;
+
+        }
+
+
+        th {
+
+            background: #f7f7f7;
+
+            color: #444;
+
+        }
+
+
+        tbody tr:hover {
+
+            background: #fafafa;
+
+        }
+
+
+        /* ==================================================
+           الحالات
+           ================================================== */
+
+        .status {
+
+            display: inline-block;
+
+            padding:
+                5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+        }
+
+
+        .pending {
+
+            background: #fff3cd;
+
+            color: #856404;
+
+        }
+
+
+        .approved {
+
+            background: #d1e7dd;
+
+            color: #0f5132;
+
+        }
+
+
+        .rejected {
+
+            background: #f8d7da;
+
+            color: #842029;
+
+        }
+
+
+        /* ==================================================
+           أزرار العمليات
+           ================================================== */
+
+        .actions {
+
+            display: flex;
+
+            gap: 6px;
+
+            align-items: center;
+
+        }
+
+
+        .approve {
+
+            background: #198754;
+
+            color: white;
+
+        }
+
+
+        .reject {
+
+            background: #c62828;
+
+            color: white;
+
+        }
+
+
+        .print {
+
+            background: #062B3E;
+
+            color: white;
+
+        }
+
+
+        .approve:hover,
+        .reject:hover,
+        .print:hover,
+        .refresh-btn:hover,
+        .reports-btn:hover,
+        .logout:hover {
+
+            opacity: .88;
+
+        }
+
+
+        .empty {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #777;
+
+        }
+
+
+        /* ==================================================
+           رسائل النظام
+           ================================================== */
+
+        .message {
+
+            display: none;
+
+            padding: 12px 15px;
+
+            border-radius: 7px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .message.success {
+
+            display: block;
+
+            background: #d1e7dd;
+
+            color: #0f5132;
+
+        }
+
+
+        .message.error {
+
+            display: block;
+
+            background: #f8d7da;
+
+            color: #842029;
+
+        }
+
+
+        /* ==================================================
+           نافذة تأكيد الرفض
+           ================================================== */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(0,0,0,.45);
+
+            align-items: center;
+
+            justify-content: center;
+
+            z-index: 9999;
+
+        }
+
+
+        .modal-box {
+
+            width: 90%;
+
+            max-width: 450px;
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 25px;
+
+        }
+
+
+        .modal-box h3 {
+
+            margin-top: 0;
+
+            color: #062B3E;
+
+        }
+
+
+        .modal-box textarea {
+
+            width: 100%;
+
+            min-height: 100px;
+
+            padding: 10px;
+
+            border:
+                1px solid #ddd;
+
+            border-radius: 7px;
+
+            font-family:
+                inherit;
+
+            resize: vertical;
+
+        }
+
+
+        .modal-actions {
+
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 15px;
+
+        }
+
+
+        .modal-actions button {
+
+            flex: 1;
+
+        }
+
+
+        .cancel {
+
+            background: #ddd;
+
+            color: #333;
+
+        }
+
+
+        @media(max-width:850px) {
+
+            .cards {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            header {
+
+                flex-direction:
+                    column;
+
+                gap: 15px;
+
+                align-items:
+                    stretch;
+
+            }
+
+
+            .header-actions {
+
+                justify-content:
+                    stretch;
+
+            }
+
+
+            .header-actions button {
+
+                flex: 1;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     HEADER
+     ====================================================== -->
+
+<header>
+
+    <div>
+
+        <h1>
+            شركة الشهم لتجارة السيارات
+        </h1>
+
+        <small>
+            لوحة تحكم الأدمن - نظام الخزينة
+        </small>
+
+    </div>
+
+
+    <div class="header-actions">
+
+
+        <button
+            class="reports-btn"
+            onclick="openReports()">
+
+            📊 التقارير
+
+        </button>
+
+
+        <button
+            class="logout"
+            onclick="logout()">
+
+            تسجيل الخروج
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- ==================================================
+         الترحيب
+         ================================================== -->
+
+    <div class="welcome">
+
+        <h2 id="welcomeName">
+            لوحة التحكم
+        </h2>
+
+        <div>
+            إدارة المستخدمين والسندات والخزينة
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         الرسائل
+         ================================================== -->
+
+    <div
+        id="message"
+        class="message">
+    </div>
+
+
+    <!-- ==================================================
+         ملخص الخزينة
+         ================================================== -->
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>
+                إجمالي الإيرادات
+            </h3>
+
+            <div
+                id="income"
+                class="amount income">
+
+                0 د.ع
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                إجمالي المصروفات
+            </h3>
+
+            <div
+                id="expenses"
+                class="amount expense">
+
+                0 د.ع
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                المتبقي في الخزينة
+            </h3>
+
+            <div
+                id="balance"
+                class="amount balance">
+
+                0 د.ع
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         المستخدمون الجدد
+         ================================================== -->
+
+    <div class="section">
+
+
+        <div class="section-header">
+
+            <h2>
+                👤 المستخدمون بانتظار الموافقة
+            </h2>
+
+
+            <button
+                class="refresh-btn"
+                onclick="loadUsers()">
+
+                🔄 تحديث
+
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            الاسم
+                        </th>
+
+                        <th>
+                            البريد الإلكتروني
+                        </th>
+
+                        <th>
+                            تاريخ التسجيل
+                        </th>
+
+                        <th>
+                            الحالة
+                        </th>
+
+                        <th>
+                            الإجراءات
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="usersTable">
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="empty">
+
+                            جاري تحميل المستخدمين...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         السندات
+         ================================================== -->
+
+    <div class="section">
+
+
+        <div class="section-header">
+
+            <h2>
+                🧾 سندات القبض والصرف
+            </h2>
+
+
+            <button
+                class="refresh-btn"
+                onclick="loadTransactions()">
+
+                🔄 تحديث
+
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            رقم السند
+                        </th>
+
+                        <th>
+                            النوع
+                        </th>
+
+                        <th>
+                            التاريخ
+                        </th>
+
+                        <th>
+                            الشخص
+                        </th>
+
+                        <th>
+                            المبلغ
+                        </th>
+
+                        <th>
+                            البيان
+                        </th>
+
+                        <th>
+                            المستخدم
+                        </th>
+
+                        <th>
+                            الحالة
+                        </th>
+
+                        <th>
+                            الإجراءات
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="transactionsTable">
+
+                    <tr>
+
+                        <td
+                            colspan="9"
+                            class="empty">
+
+                            جاري تحميل السندات...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- ======================================================
+     نافذة رفض السند
+     ====================================================== -->
+
+<div
+    id="rejectModal"
+    class="modal">
+
+
+    <div class="modal-box">
+
+
+        <h3>
+            رفض السند
+        </h3>
+
+
+        <p>
+            هل تريد رفض هذا السند؟
+        </p>
+
+
+        <textarea
+            id="rejectReason"
+            placeholder="سبب الرفض - اختياري"></textarea>
+
+
+        <div class="modal-actions">
+
+
+            <button
+                class="cancel"
+                onclick="closeRejectModal()">
+
+                إلغاء
+
+            </button>
+
+
+            <button
+                class="reject"
+                onclick="confirmReject()">
+
+                تأكيد الرفض
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+// =====================================================
+// المتغير الخاص بالسند المراد رفضه
+// =====================================================
+
+let rejectData = null;
+
+
+// =====================================================
+// تنسيق المبلغ
+// =====================================================
+
+function money(value) {
+
+    return Number(
+        value || 0
+    ).toLocaleString(
+        "ar-IQ"
+    ) + " د.ع";
+
+}
+
+
+// =====================================================
+// رسالة
+// =====================================================
+
+function showMessage(
+    text,
+    type
+) {
+
+    const box =
+        document.getElementById(
+            "message"
+        );
+
+
+    box.textContent =
+        text;
+
+
+    box.className =
+        "message " + type;
+
+
+    setTimeout(
+        () => {
+
+            box.className =
+                "message";
+
+        },
+        5000
+    );
+
+}
+
+
+// =====================================================
+// التحقق من الأدمن
+// =====================================================
+
+async function checkAdmin() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/auth/me"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !data.success ||
+            !data.user ||
+            data.user.role !== "admin"
+        ) {
+
+            window.location.href =
+                "/index.html";
+
+            return false;
+
+        }
+
+
+        document.getElementById(
+            "welcomeName"
+        ).textContent =
+            `أهلاً بك ${data.user.fullName}`;
+
+
+        return true;
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        window.location.href =
+            "/index.html";
+
+        return false;
+
+    }
+
+}
+
+
+// =====================================================
+// تحميل ملخص الخزينة
+// =====================================================
+
+async function loadTreasury() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/treasury/summary"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !data.success
+        ) {
+
+            return;
+
+        }
+
+
+        document.getElementById(
+            "income"
+        ).textContent =
+            money(
+                data.income
+            );
+
+
+        document.getElementById(
+            "expenses"
+        ).textContent =
+            money(
+                data.expenses
+            );
+
+
+        document.getElementById(
+            "balance"
+        ).textContent =
+            money(
+                data.balance
+            );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Treasury error:",
+            error
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// تحميل المستخدمين
+// =====================================================
+
+async function loadUsers() {
+
+    const table =
+        document.getElementById(
+            "usersTable"
+        );
+
+
+    try {
+
+        /*
+         * نحاول أولاً المسار الأكثر استخداماً
+         */
+
+        const response =
+            await fetch(
+                "/api/admin/users"
+            );
+
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            window.location.href =
+                "/index.html";
+
+            return;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !data.success
+        ) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="5"
+                        class="empty">
+
+                        ${
+                            data.message ||
+                            "تعذر تحميل المستخدمين"
+                        }
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        /*
+         * دعم أكثر من اسم للنتيجة
+         */
+
+        const users =
+            data.users ||
+            data.pendingUsers ||
+            [];
+
+
+        const pending =
+            users.filter(
+                user =>
+                    user.status ===
+                    "pending"
+            );
+
+
+        if (
+            pending.length === 0
+        ) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="5"
+                        class="empty">
+
+                        لا يوجد مستخدمون بانتظار الموافقة
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        table.innerHTML = "";
+
+
+        pending.forEach(
+            user => {
+
+                const tr =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                tr.innerHTML = `
+
+                    <td>
+                        ${escapeHtml(
+                            user.full_name ||
+                            user.fullName ||
+                            "-"
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            user.email ||
+                            "-"
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            user.created_at ||
+                            "-"
+                        )}
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="status pending">
+
+                            بانتظار الموافقة
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <div class="actions">
+
+                            <button
+                                class="approve"
+                                onclick="approveUser(${user.id})">
+
+                                موافقة
+
+                            </button>
+
+                            <button
+                                class="reject"
+                                onclick="rejectUser(${user.id})">
+
+                                رفض
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                `;
+
+
+                table.appendChild(
+                    tr
+                );
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Users error:",
+            error
+        );
+
+
+        table.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="5"
+                    class="empty">
+
+                    حدث خطأ أثناء تحميل المستخدمين
+
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+}
+
+
+// =====================================================
+// موافقة المستخدم
+// =====================================================
+
+async function approveUser(id) {
+
+    if (
+        !confirm(
+            "هل تريد الموافقة على هذا المستخدم؟"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/admin/users/${id}/approve`,
+                {
+                    method:
+                        "POST"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            data.success
+        ) {
+
+            showMessage(
+                "تمت الموافقة على المستخدم بنجاح",
+                "success"
+            );
+
+
+            loadUsers();
+
+        }
+
+        else {
+
+            showMessage(
+                data.message ||
+                "تعذر الموافقة على المستخدم",
+                "error"
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            "حدث خطأ أثناء الاتصال بالسيرفر",
+            "error"
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// رفض المستخدم
+// =====================================================
+
+async function rejectUser(id) {
+
+    if (
+        !confirm(
+            "هل تريد رفض هذا المستخدم؟"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/admin/users/${id}/reject`,
+                {
+                    method:
+                        "POST"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            data.success
+        ) {
+
+            showMessage(
+                "تم رفض المستخدم",
+                "success"
+            );
+
+
+            loadUsers();
+
+        }
+
+        else {
+
+            showMessage(
+                data.message ||
+                "تعذر رفض المستخدم",
+                "error"
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            "حدث خطأ أثناء الاتصال بالسيرفر",
+            "error"
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// تحميل السندات
+// =====================================================
+
+async function loadTransactions() {
+
+    const table =
+        document.getElementById(
+            "transactionsTable"
+        );
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/admin/transactions"
+            );
+
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            window.location.href =
+                "/index.html";
+
+            return;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !data.success
+        ) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="9"
+                        class="empty">
+
+                        ${
+                            data.message ||
+                            "تعذر تحميل السندات"
+                        }
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        const transactions =
+            data.transactions ||
+            [];
+
+
+        if (
+            transactions.length === 0
+        ) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="9"
+                        class="empty">
+
+                        لا توجد سندات
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        table.innerHTML = "";
+
+
+        transactions.forEach(
+            item => {
+
+                const tr =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                /*
+                 * تحديد نوع السند
+                 */
+
+                const isReceipt =
+                    item.type ===
+                    "receipt";
+
+
+                const typeText =
+                    isReceipt
+                        ? "سند قبض"
+                        : "سند صرف";
+
+
+                /*
+                 * الشخص
+                 */
+
+                const person =
+                    item.person ||
+                    item.received_from ||
+                    item.paid_to ||
+                    "-";
+
+
+                /*
+                 * اسم المستخدم
+                 */
+
+                const creator =
+                    item.created_by_name ||
+                    item.creator_name ||
+                    item.full_name ||
+                    item.created_by ||
+                    "-";
+
+
+                /*
+                 * الحالة
+                 */
+
+                let statusText =
+                    "غير معروف";
+
+                let statusClass =
+                    "pending";
+
+
+                if (
+                    item.status ===
+                    "pending"
+                ) {
+
+                    statusText =
+                        "بانتظار الموافقة";
+
+                    statusClass =
+                        "pending";
+
+                }
+
+                else if (
+                    item.status ===
+                    "approved"
+                ) {
+
+                    statusText =
+                        "تمت الموافقة";
+
+                    statusClass =
+                        "approved";
+
+                }
+
+                else if (
+                    item.status ===
+                    "rejected"
+                ) {
+
+                    statusText =
+                        "مرفوض";
+
+                    statusClass =
+                        "rejected";
+
+                }
+
+
+                /*
+                 * أزرار الإجراءات
+                 */
+
+                let actions = "";
+
+
+                if (
+                    item.status ===
+                    "pending"
+                ) {
+
+                    actions = `
+
+                        <button
+                            class="approve"
+                            onclick="approveTransaction(
+                                '${item.type}',
+                                ${item.id}
+                            )">
+
+                            موافقة
+
+                        </button>
+
+
+                        <button
+                            class="reject"
+                            onclick="openRejectModal(
+                                '${item.type}',
+                                ${item.id}
+                            )">
+
+                            رفض
+
+                        </button>
+
+                    `;
+
+                }
+
+
+                if (
+                    item.status ===
+                    "approved"
+                ) {
+
+                    actions += `
+
+                        <button
+                            class="print"
+                            onclick="printVoucher(
+                                '${item.type}',
+                                ${item.id}
+                            )">
+
+                            🖨️ طباعة
+
+                        </button>
+
+                    `;
+
+                }
+
+
+                tr.innerHTML = `
+
+                    <td>
+
+                        <strong>
+                            ${escapeHtml(
+                                item.number ||
+                                "-"
+                            )}
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+
+                        ${
+                            isReceipt
+                                ? "🟢 سند قبض"
+                                : "🔴 سند صرف"
+                        }
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            item.date ||
+                            "-"
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            person
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        ${money(
+                            item.amount
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            item.reason ||
+                            "-"
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            String(creator)
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="status ${statusClass}">
+
+                            ${statusText}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="actions">
+
+                            ${actions}
+
+                        </div>
+
+                    </td>
+
+                `;
+
+
+                table.appendChild(
+                    tr
+                );
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Transactions error:",
+            error
+        );
+
+
+        table.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="9"
+                    class="empty">
+
+                    حدث خطأ أثناء تحميل السندات
+
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+}
+
+
+// =====================================================
+// موافقة على السند
+// =====================================================
+
+async function approveTransaction(
+    type,
+    id
+) {
+
+    const title =
+        type === "receipt"
+            ? "سند القبض"
+            : "سند الصرف";
+
+
+    if (
+        !confirm(
+            `هل تريد الموافقة على ${title}؟`
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    let url;
+
+
+    if (
+        type === "receipt"
+    ) {
+
+        url =
+            `/api/admin/receipts/${id}/approve`;
+
+    }
+
+    else {
+
+        url =
+            `/api/admin/payments/${id}/approve`;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                url,
+                {
+                    method:
+                        "POST"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            data.success
+        ) {
+
+            showMessage(
+                `تمت الموافقة على ${title} وتحديث الخزينة`,
+                "success"
+            );
+
+
+            await loadTransactions();
+
+            await loadTreasury();
+
+        }
+
+        else {
+
+            showMessage(
+                data.message ||
+                "تعذر الموافقة على السند",
+                "error"
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            "حدث خطأ أثناء الاتصال بالسيرفر",
+            "error"
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// فتح نافذة الرفض
+// =====================================================
+
+function openRejectModal(
+    type,
+    id
+) {
+
+    rejectData = {
+
+        type,
+        id
+
+    };
+
+
+    document.getElementById(
+        "rejectReason"
+    ).value = "";
+
+
+    document.getElementById(
+        "rejectModal"
+    ).style.display =
+        "flex";
+
+}
+
+
+// =====================================================
+// إغلاق نافذة الرفض
+// =====================================================
+
+function closeRejectModal() {
+
+    rejectData =
+        null;
+
+
+    document.getElementById(
+        "rejectModal"
+    ).style.display =
+        "none";
+
+}
+
+
+// =====================================================
+// تأكيد الرفض
+// =====================================================
+
+async function confirmReject() {
+
+    if (
+        !rejectData
+    ) {
+
+        return;
+
+    }
+
+
+    const {
+        type,
+        id
+    } =
+        rejectData;
+
+
+    const reason =
+        document.getElementById(
+            "rejectReason"
+        ).value.trim();
+
+
+    let url;
+
+
+    if (
+        type === "receipt"
+    ) {
+
+        url =
+            `/api/admin/receipts/${id}/reject`;
+
+    }
+
+    else {
+
+        url =
+            `/api/admin/payments/${id}/reject`;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                url,
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            reason
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            data.success
+        ) {
+
+            showMessage(
+                "تم رفض السند",
+                "success"
+            );
+
+
+            closeRejectModal();
+
+
+            await loadTransactions();
+
+            await loadTreasury();
+
+        }
+
+        else {
+
+            showMessage(
+                data.message ||
+                "تعذر رفض السند",
+                "error"
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            "حدث خطأ أثناء الاتصال بالسيرفر",
+            "error"
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// طباعة السند
+// =====================================================
+
+function printVoucher(
+    type,
+    id
+) {
+
+    const url =
+        `/print-voucher.html?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`;
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+
+// =====================================================
+// فتح التقارير
+// =====================================================
+
+function openReports() {
+
+    window.location.href =
+        "/reports.html";
+
+}
+
+
+// =====================================================
+// تسجيل الخروج
+// =====================================================
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            "/api/auth/logout",
+            {
+                method:
+                    "POST"
+            }
+        );
+
+    }
+
+    finally {
+
+        window.location.href =
+            "/index.html";
+
+    }
+
+}
+
+
+// =====================================================
+// حماية HTML من الأكواد
+// =====================================================
+
+function escapeHtml(
+    value
+) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        value == null
+            ? ""
+            : String(value);
+
+
+    return div.innerHTML;
+
+}
+
+
+// =====================================================
+// تشغيل لوحة التحكم
+// =====================================================
+
+async function start() {
+
+    const isAdmin =
+        await checkAdmin();
+
+
+    if (!isAdmin) {
+
+        return;
+
+    }
+
+
+    await loadTreasury();
+
+    await loadUsers();
+
+    await loadTransactions();
+
+}
+
+
+start();
+
+
+// =====================================================
+// تحديث تلقائي
+// =====================================================
+
+setInterval(
+    () => {
+
+        loadTreasury();
+
+        loadUsers();
+
+        loadTransactions();
+
+    },
+    5000
+);
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تسجيل الدخول | حسابات شركة الشهم</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="login-card">
+
+        <div class="logo">
+            ش
+        </div>
+
+        <h1>شركة الشهم</h1>
+
+        <p class="subtitle">
+            نظام حسابات الشركة
+        </p>
+
+        <div id="message" class="message"></div>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+
+                <label>
+                    البريد الإلكتروني
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="أدخل البريد الإلكتروني"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+                    كلمة المرور
+                </label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="أدخل كلمة المرور"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="showPassword"
+                    >
+                        إظهار
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="main-button"
+                id="loginButton"
+            >
+                تسجيل الدخول
+            </button>
+
+        </form>
+
+        <div class="register-link">
+
+            ليس لديك حساب؟
+
+            <a href="register.html">
+                إنشاء حساب جديد
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const form =
+    document.getElementById("loginForm");
+
+const message =
+    document.getElementById("message");
+
+const button =
+    document.getElementById("loginButton");
+
+const password =
+    document.getElementById("password");
+
+const showPassword =
+    document.getElementById("showPassword");
+
+
+// ======================================
+// إظهار كلمة المرور
+// ======================================
+
+showPassword.addEventListener(
+    "click",
+    () => {
+
+        if (
+            password.type ===
+            "password"
+        ) {
+
+            password.type = "text";
+
+            showPassword.textContent =
+                "إخفاء";
+
+        } else {
+
+            password.type =
+                "password";
+
+            showPassword.textContent =
+                "إظهار";
+
+        }
+
+    }
+);
+
+
+// ======================================
+// تسجيل الدخول
+// ======================================
+
+form.addEventListener(
+    "submit",
+    async (event) => {
+
+        event.preventDefault();
+
+        message.className =
+            "message";
+
+        message.textContent =
+            "";
+
+        button.disabled = true;
+
+        button.textContent =
+            "جاري تسجيل الدخول...";
+
+
+        const email =
+            document
+                .getElementById("email")
+                .value;
+
+        const passwordValue =
+            password.value;
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/auth/login",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body:
+                            JSON.stringify({
+                                email,
+                                password:
+                                    passwordValue
+                            })
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            // ==================================
+            // نجاح تسجيل الدخول
+            // ==================================
+
+            if (data.success) {
+
+                message.className =
+                    "message success";
+
+                message.textContent =
+                    "تم تسجيل الدخول بنجاح";
+
+
+                setTimeout(
+                    () => {
+
+                        if (
+                            data.user.role ===
+                            "admin"
+                        ) {
+
+                            window.location.href =
+                                "admin.html";
+
+                        } else {
+
+                            window.location.href =
+                                "dashboard.html";
+
+                        }
+
+                    },
+                    700
+                );
+
+                return;
+            }
+
+
+            // ==================================
+            // الحساب بانتظار الموافقة
+            // ==================================
+
+            if (
+                data.status ===
+                "pending"
+            ) {
+
+                message.className =
+                    "message warning";
+
+                message.textContent =
+                    "حسابك بانتظار موافقة الأدمن";
+
+            }
+
+            // ==================================
+            // الحساب مرفوض
+            // ==================================
+
+            else if (
+                data.status ===
+                "rejected"
+            ) {
+
+                message.className =
+                    "message error";
+
+                message.textContent =
+                    "تم رفض حسابك من قبل الأدمن";
+
+            }
+
+            else {
+
+                message.className =
+                    "message error";
+
+                message.textContent =
+                    data.message ||
+                    "بيانات الدخول غير صحيحة";
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            message.className =
+                "message error";
+
+            message.textContent =
+                "تعذر الاتصال بالسيرفر";
+
+        }
+
+
+        button.disabled = false;
+
+        button.textContent =
+            "تسجيل الدخول";
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

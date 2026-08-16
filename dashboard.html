@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>حسابات شركة الشهم</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6f8;
+            color: #17212b;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        header {
+            background: #062B3E;
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,.12);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        header small {
+            opacity: .8;
+        }
+
+        .logout {
+            background: #c62828;
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 20px;
+        }
+
+        .welcome h2 {
+            margin: 0 0 6px;
+            color: #062B3E;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: 0 3px 14px rgba(0,0,0,.07);
+        }
+
+        .card h3 {
+            margin: 0 0 12px;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .amount {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .income {
+            color: #198754;
+        }
+
+        .expense {
+            color: #c62828;
+        }
+
+        .balance {
+            color: #062B3E;
+        }
+
+        .section {
+            background: white;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 14px rgba(0,0,0,.07);
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            color: #062B3E;
+            font-size: 19px;
+        }
+
+        .forms {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-box {
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .form-box h3 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d5d5d5;
+            border-radius: 7px;
+            margin-bottom: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #062B3E;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .btn {
+            width: 100%;
+            border: 0;
+            border-radius: 7px;
+            padding: 12px;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        .btn-receipt {
+            background: #198754;
+        }
+
+        .btn-payment {
+            background: #c62828;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: right;
+        }
+
+        th {
+            background: #f7f7f7;
+            color: #444;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            display: block;
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .message.error {
+            display: block;
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        @media(max-width: 850px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .forms {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 800px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div>
+
+        <h1>
+            شركة الشهم لتجارة السيارات
+        </h1>
+
+        <small>
+            نظام الخزينة والحسابات
+        </small>
+
+    </div>
+
+    <button
+        class="logout"
+        onclick="logout()">
+
+        تسجيل الخروج
+
+    </button>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- الترحيب -->
+
+    <div class="welcome">
+
+        <h2 id="welcomeName">
+            أهلاً بك
+        </h2>
+
+        <div>
+            يمكنك من هنا إنشاء سندات القبض والصرف ومتابعة حالتها.
+        </div>
+
+    </div>
+
+
+    <!-- رسالة النظام -->
+
+    <div
+        id="message"
+        class="message">
+    </div>
+
+
+    <!-- ملخص الخزينة -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>
+                إجمالي الإيرادات
+            </h3>
+
+            <div
+                id="income"
+                class="amount income">
+
+                0 د.ع
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                إجمالي المصروفات
+            </h3>
+
+            <div
+                id="expenses"
+                class="amount expense">
+
+                0 د.ع
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                المتبقي في الخزينة
+            </h3>
+
+            <div
+                id="balance"
+                class="amount balance">
+
+                0 د.ع
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- إنشاء السندات -->
+
+    <div class="section">
+
+        <div class="section-title">
+
+            <h2>
+                إنشاء سند جديد
+            </h2>
+
+        </div>
+
+
+        <div class="forms">
+
+
+            <!-- سند قبض -->
+
+            <div class="form-box">
+
+                <h3>
+                    🧾 سند قبض
+                </h3>
+
+                <p>
+                    المبلغ يدخل إلى الخزينة بعد موافقة الأدمن.
+                </p>
+
+
+                <form
+                    id="receiptForm">
+
+
+                    <label>
+                        التاريخ
+                    </label>
+
+                    <input
+                        type="date"
+                        id="receiptDate"
+                        required>
+
+
+                    <label>
+                        استلمنا من
+                    </label>
+
+                    <input
+                        type="text"
+                        id="receivedFrom"
+                        placeholder="اسم الشخص"
+                        required>
+
+
+                    <label>
+                        المبلغ
+                    </label>
+
+                    <input
+                        type="number"
+                        id="receiptAmount"
+                        min="1"
+                        step="0.01"
+                        placeholder="0"
+                        required>
+
+
+                    <label>
+                        البيان
+                    </label>
+
+                    <input
+                        type="text"
+                        id="receiptReason"
+                        placeholder="سبب القبض"
+                        required>
+
+
+                    <label>
+                        ملاحظات
+                    </label>
+
+                    <textarea
+                        id="receiptNotes"
+                        placeholder="ملاحظات اختيارية"></textarea>
+
+
+                    <button
+                        class="btn btn-receipt"
+                        type="submit">
+
+                        إنشاء سند قبض
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- سند صرف -->
+
+            <div class="form-box">
+
+                <h3>
+                    🧾 سند صرف
+                </h3>
+
+                <p>
+                    المبلغ يخصم من الخزينة بعد موافقة الأدمن.
+                </p>
+
+
+                <form
+                    id="paymentForm">
+
+
+                    <label>
+                        التاريخ
+                    </label>
+
+                    <input
+                        type="date"
+                        id="paymentDate"
+                        required>
+
+
+                    <label>
+                        صرفنا إلى
+                    </label>
+
+                    <input
+                        type="text"
+                        id="paidTo"
+                        placeholder="اسم الشخص"
+                        required>
+
+
+                    <label>
+                        المبلغ
+                    </label>
+
+                    <input
+                        type="number"
+                        id="paymentAmount"
+                        min="1"
+                        step="0.01"
+                        placeholder="0"
+                        required>
+
+
+                    <label>
+                        البيان
+                    </label>
+
+                    <input
+                        type="text"
+                        id="paymentReason"
+                        placeholder="سبب الصرف"
+                        required>
+
+
+                    <label>
+                        ملاحظات
+                    </label>
+
+                    <textarea
+                        id="paymentNotes"
+                        placeholder="ملاحظات اختيارية"></textarea>
+
+
+                    <button
+                        class="btn btn-payment"
+                        type="submit">
+
+                        إنشاء سند صرف
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- سندات المستخدم -->
+
+    <div class="section">
+
+        <div class="section-title">
+
+            <h2>
+                سنداتي
+            </h2>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        رقم السند
+                    </th>
+
+                    <th>
+                        النوع
+                    </th>
+
+                    <th>
+                        التاريخ
+                    </th>
+
+                    <th>
+                        الاسم
+                    </th>
+
+                    <th>
+                        المبلغ
+                    </th>
+
+                    <th>
+                        البيان
+                    </th>
+
+                    <th>
+                        الحالة
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody
+                id="transactionsTable">
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty">
+
+                        جاري تحميل السندات...
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+// =====================================================
+// التاريخ الحالي
+// =====================================================
+
+function today() {
+
+    const date =
+        new Date();
+
+    const year =
+        date.getFullYear();
+
+    const month =
+        String(
+            date.getMonth() + 1
+        ).padStart(
+            2,
+            "0"
+        );
+
+    const day =
+        String(
+            date.getDate()
+        ).padStart(
+            2,
+            "0"
+        );
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+document.getElementById(
+    "receiptDate"
+).value = today();
+
+
+document.getElementById(
+    "paymentDate"
+).value = today();
+
+
+// =====================================================
+// تنسيق المبلغ
+// =====================================================
+
+function money(
+    value
+) {
+
+    return Number(
+        value || 0
+    ).toLocaleString(
+        "ar-IQ"
+    ) + " د.ع";
+
+}
+
+
+// =====================================================
+// رسالة
+// =====================================================
+
+function showMessage(
+    text,
+    type
+) {
+
+    const box =
+        document.getElementById(
+            "message"
+        );
+
+    box.textContent =
+        text;
+
+    box.className =
+        "message " + type;
+
+
+    setTimeout(
+        () => {
+
+            box.className =
+                "message";
+
+        },
+        5000
+    );
+
+}
+
+
+// =====================================================
+// التحقق من تسجيل الدخول
+// =====================================================
+
+async function checkLogin() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/auth/me"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !data.success
+        ) {
+
+            window.location.href =
+                "/index.html";
+
+            return false;
+
+        }
+
+
+        document.getElementById(
+            "welcomeName"
+        ).textContent =
+            `أهلاً بك ${data.user.fullName}`;
+
+
+        return true;
+
+    }
+
+    catch (error) {
+
+        window.location.href =
+            "/index.html";
+
+        return false;
+
+    }
+
+}
+
+
+// =====================================================
+// تحميل الخزينة
+// =====================================================
+
+async function loadTreasury() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/treasury/summary"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !data.success
+        ) {
+
+            return;
+
+        }
+
+
+        document.getElementById(
+            "income"
+        ).textContent =
+            money(
+                data.income
+            );
+
+
+        document.getElementById(
+            "expenses"
+        ).textContent =
+            money(
+                data.expenses
+            );
+
+
+        document.getElementById(
+            "balance"
+        ).textContent =
+            money(
+                data.balance
+            );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// تحميل سندات المستخدم
+// =====================================================
+
+async function loadTransactions() {
+
+    const table =
+        document.getElementById(
+            "transactionsTable"
+        );
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/my/transactions"
+            );
+
+
+        if (
+            response.status === 401
+        ) {
+
+            window.location.href =
+                "/index.html";
+
+            return;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !data.success
+        ) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty">
+
+                        ${data.message}
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        const transactions =
+            data.transactions || [];
+
+
+        if (
+            transactions.length === 0
+        ) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty">
+
+                        لا توجد سندات حتى الآن
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        table.innerHTML = "";
+
+
+        transactions.forEach(
+            item => {
+
+                const tr =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                const type =
+                    item.type ===
+                    "receipt"
+                        ? "سند قبض"
+                        : "سند صرف";
+
+
+                let statusText = "";
+
+                let statusClass = "";
+
+
+                if (
+                    item.status ===
+                    "pending"
+                ) {
+
+                    statusText =
+                        "بانتظار موافقة الأدمن";
+
+                    statusClass =
+                        "status-pending";
+
+                }
+
+                else if (
+                    item.status ===
+                    "approved"
+                ) {
+
+                    statusText =
+                        "تمت الموافقة";
+
+                    statusClass =
+                        "status-approved";
+
+                }
+
+                else {
+
+                    statusText =
+                        "مرفوض";
+
+                    statusClass =
+                        "status-rejected";
+
+                }
+
+
+                tr.innerHTML = `
+
+                    <td>
+                        <strong>
+                            ${item.number}
+                        </strong>
+                    </td>
+
+                    <td>
+                        ${type}
+                    </td>
+
+                    <td>
+                        ${item.date}
+                    </td>
+
+                    <td>
+                        ${item.person}
+                    </td>
+
+                    <td>
+                        ${money(
+                            item.amount
+                        )}
+                    </td>
+
+                    <td>
+                        ${item.reason}
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="status ${statusClass}">
+
+                            ${statusText}
+
+                        </span>
+
+                    </td>
+
+                `;
+
+
+                table.appendChild(
+                    tr
+                );
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        table.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="7"
+                    class="empty">
+
+                    حدث خطأ أثناء تحميل السندات
+
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+}
+
+
+// =====================================================
+// إنشاء سند قبض
+// =====================================================
+
+document.getElementById(
+    "receiptForm"
+).addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const button =
+            this.querySelector(
+                "button"
+            );
+
+
+        button.disabled =
+            true;
+
+
+        button.textContent =
+            "جاري الحفظ...";
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/receipts",
+                    {
+
+                        method:
+                            "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                date:
+                                    document.getElementById(
+                                        "receiptDate"
+                                    ).value,
+
+                                receivedFrom:
+                                    document.getElementById(
+                                        "receivedFrom"
+                                    ).value,
+
+                                amount:
+                                    document.getElementById(
+                                        "receiptAmount"
+                                    ).value,
+
+                                reason:
+                                    document.getElementById(
+                                        "receiptReason"
+                                    ).value,
+
+                                notes:
+                                    document.getElementById(
+                                        "receiptNotes"
+                                    ).value
+
+                            })
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (
+                data.success
+            ) {
+
+                showMessage(
+                    `تم إنشاء ${data.number} بنجاح وإرساله إلى الأدمن للموافقة`,
+                    "success"
+                );
+
+
+                this.reset();
+
+
+                document.getElementById(
+                    "receiptDate"
+                ).value =
+                    today();
+
+
+                loadTransactions();
+
+            }
+
+            else {
+
+                showMessage(
+                    data.message ||
+                    "تعذر إنشاء السند",
+                    "error"
+                );
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(
+                error
+            );
+
+            showMessage(
+                "حدث خطأ أثناء الاتصال بالسيرفر",
+                "error"
+            );
+
+        }
+
+
+        button.disabled =
+            false;
+
+        button.textContent =
+            "إنشاء سند قبض";
+
+    }
+);
+
+
+// =====================================================
+// إنشاء سند صرف
+// =====================================================
+
+document.getElementById(
+    "paymentForm"
+).addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const button =
+            this.querySelector(
+                "button"
+            );
+
+
+        button.disabled =
+            true;
+
+
+        button.textContent =
+            "جاري الحفظ...";
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/payments",
+                    {
+
+                        method:
+                            "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                date:
+                                    document.getElementById(
+                                        "paymentDate"
+                                    ).value,
+
+                                paidTo:
+                                    document.getElementById(
+                                        "paidTo"
+                                    ).value,
+
+                                amount:
+                                    document.getElementById(
+                                        "paymentAmount"
+                                    ).value,
+
+                                reason:
+                                    document.getElementById(
+                                        "paymentReason"
+                                    ).value,
+
+                                notes:
+                                    document.getElementById(
+                                        "paymentNotes"
+                                    ).value
+
+                            })
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (
+                data.success
+            ) {
+
+                showMessage(
+                    `تم إنشاء ${data.number} بنجاح وإرساله إلى الأدمن للموافقة`,
+                    "success"
+                );
+
+
+                this.reset();
+
+
+                document.getElementById(
+                    "paymentDate"
+                ).value =
+                    today();
+
+
+                loadTransactions();
+
+            }
+
+            else {
+
+                showMessage(
+                    data.message ||
+                    "تعذر إنشاء السند",
+                    "error"
+                );
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(
+                error
+            );
+
+            showMessage(
+                "حدث خطأ أثناء الاتصال بالسيرفر",
+                "error"
+            );
+
+        }
+
+
+        button.disabled =
+            false;
+
+        button.textContent =
+            "إنشاء سند صرف";
+
+    }
+);
+
+
+// =====================================================
+// تسجيل الخروج
+// =====================================================
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            "/api/auth/logout",
+            {
+                method: "POST"
+            }
+        );
+
+    }
+
+    finally {
+
+        window.location.href =
+            "/index.html";
+
+    }
+
+}
+
+
+// =====================================================
+// تشغيل الصفحة
+// =====================================================
+
+async function start() {
+
+    const loggedIn =
+        await checkLogin();
+
+
+    if (!loggedIn) {
+
+        return;
+
+    }
+
+
+    await loadTreasury();
+
+    await loadTransactions();
+
+}
+
+
+start();
+
+
+// تحديث تلقائي كل 5 ثواني
+
+setInterval(
+    () => {
+
+        loadTreasury();
+
+        loadTransactions();
+
+    },
+    5000
+);
+
+
+</script>
+
+
+</body>
+
+</html>
